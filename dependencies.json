@@ -1,0 +1,29 @@
+{
+  "dependencies": [
+    {
+      "name": "Claude Code CLI",
+      "purpose": "Version 2.1.296 or later, to validate, test and run the plugin",
+      "check": { "run": "claude --version" },
+      "manual": "Install Claude Code from https://claude.com/claude-code"
+    },
+    {
+      "name": "Node.js",
+      "check": { "run": "node --version" },
+      "install": "winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements"
+    },
+    {
+      "name": "Divi Agent Skills",
+      "purpose": "Elegant Themes' Divi skills, which the companion skills hand the building to",
+      "perRepo": true,
+      "check": { "path": "%USERPROFILE%\\.claude\\skills\\divi-start-here\\SKILL.md" },
+      "manual": "In the development site's wp-admin open Divi, Divi MCP, Install Skills, choose Claude Code, and paste the prompt into Claude Code"
+    },
+    {
+      "name": "Divi MCP connection",
+      "purpose": "This laptop's own connection to the development site's Divi MCP",
+      "perRepo": true,
+      "check": { "run": "claude mcp list | findstr /c:\"/wp-json/divi/mcp\"" },
+      "manual": "In the development site's wp-admin open Divi, Divi MCP, choose Claude Code, Generate, Copy Text Prompt, and paste it into Claude Code"
+    }
+  ]
+}

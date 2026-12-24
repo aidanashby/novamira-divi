@@ -1,6 +1,24 @@
 # Divi 5 skills for Novamira
 
-> **This project is changing.** Elegant Themes now has its own [Divi MCP](https://www.elegantthemes.com/blog/theme-releases/mcp), which does most of what these skills do. Release [v1.2.0](https://github.com/aidanashby/novamira-divi/releases/tag/v1.2.0) is the last one for Novamira. The repository will become a small companion to the Divi MCP. See the [plan](docs/00-status-and-roadmap.md) and the [coverage map](docs/12-divi-mcp-coverage.md). Everything below describes v1.2.0.
+> **This project is changing.** Elegant Themes now has its own [Divi MCP](https://www.elegantthemes.com/blog/theme-releases/mcp), which does most of what these skills do. Release [v1.2.0](https://github.com/aidanashby/novamira-divi/releases/tag/v1.2.0) is the last one for Novamira. The repository will become a small companion to the Divi MCP. See the [plan](docs/00-status-and-roadmap.md) and the [coverage map](docs/12-divi-mcp-coverage.md). Everything below this section describes v1.2.0.
+
+## What the Divi MCP version (2.0) needs
+
+Each person installs these themselves. None of them is in this repository, and none can be copied from someone else's setup.
+
+| What | Why | How to get it |
+|---|---|---|
+| WordPress 6.9 or later, **Divi 5.21 or later**, HTTPS | The Divi MCP's own requirements | Your host. Use a development or staging copy of the site |
+| **Divi MCP**, enabled and connected | Does all the work on the site | In wp-admin, **Divi, Divi MCP**: enable it, choose **Claude Code**, click **Generate**, then run the Terminal Command (Mac, Linux) or paste the Text Prompt into Claude Code (Windows). Each person and each site needs its own connection |
+| **Divi Agent Skills** (Elegant Themes) | The companion skills hand the building to them, starting with `divi-start-here` | Same screen, **Install Skills**, choose Claude Code, paste the prompt into Claude Code. They install into your own `~/.claude/skills`. Never edit them or copy them into this repo: Divi's installer stops at an edited copy |
+| **Claude Code** | Runs the plugin | [claude.com/claude-code](https://claude.com/claude-code). Tested on 2.1.351 |
+| **This plugin** | Adds `page-from-content`, `design-showcase` and `divi5-field-notes` | `claude plugin marketplace add aidanashby/novamira-divi`, then `claude plugin install divi-mcp-companion@divi-mcp-companion` (available from release 2.0.0) |
+| A browser tool (optional) | Checking pages at three widths, contrast and keyboard use | Claude Code's built-in browser or Claude in Chrome, signed in to the site's wp-admin by you |
+| Node.js 18 or later (optional) | `tools/check-divi-mcp.mjs`, the check after each Divi update | [nodejs.org](https://nodejs.org/) |
+| ACF (optional) | Custom fields in loops and dynamic content | The site's plugins screen |
+| Date Conditions for Divi (optional) | Loops of items dated from today onwards (field note D7) | [Its repository](https://github.com/aidanashby/date-conditions-for-divi) |
+
+`dependencies.json` lists the same items for the maintainer's setup script.
 
 Let Claude build and edit Divi 5 pages for you on a WordPress development or staging site. You ask in plain English ("make a landing page for our spring appeal", "add an FAQ to the volunteering page", "show our events in a grid"), and Claude builds it as a draft with real Divi modules that you can open and edit in the Visual Builder as usual.
 
