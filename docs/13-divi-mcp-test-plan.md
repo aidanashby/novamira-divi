@@ -70,4 +70,4 @@ For each row in docs/12: delete it if the MCP or Divi now handles it, or keep it
 
 ## Running it
 
-`LAPTOP-SETUP.md` in the root of this repo tells Claude Code how to run sections 0 to 2 on the maintainer's laptop. It is deleted when phase 2 ends.
+`LAPTOP-SETUP.md` in the root of this repo tells Claude Code how to run every phase on the maintainer's laptop, these tests included. Where the two differ, follow `LAPTOP-SETUP.md`. It is deleted when the move is finished.
