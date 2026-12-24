@@ -9,3 +9,4 @@ Finished or superseded documents, kept as history. Do not take rules from them: 
 | `05-divi5-authoring-notes.md` | Divi 5 rules distilled from that skill, before testing; several were later proved wrong (see its header). Kept for attribution (NOTICE.md) |
 | `06-recommendations-and-plan.md` | The original plan, completed |
 | `11-design-and-content-workflow-expansion.md` | Brief for the design-system and page-production skills, built 15 October 2026 |
+| `14-divi-mcp-alongside-novamira.md` | Plan of 4 November 2026 for using the Divi MCP next to Novamira, replaced by docs/12 and docs/13 |
