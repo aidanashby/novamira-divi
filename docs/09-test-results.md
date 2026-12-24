@@ -501,3 +501,37 @@ Third session, same site (26 November 2026, checked in a browser at 1440, 1280, 
 - A section sticky `top` with `offset.surrounding` `on` stuck below a sticky header; `phone` `position` `none` turned it off on phones. Row padding `0px` in `spacing.desktop.sticky` applied only while stuck.
 - Button preset border radius changed from 999px to 0px through `prepare_data()` and `save_data()`; no other preset changed.
 - Builder edits by the user between sessions were kept by parsing the stored blocks, changing them and serialising again.
+
+## T36. First tests through the Divi MCP [Run, 2026-12-24]
+
+A staging site running WordPress 7.2, Divi 5.21.0 and ACF PRO 6.8.13.1, reached from Claude Code 2.1.351 on Windows through the Divi MCP (server version 1.0.0). In progress: test A has to be repeated.
+
+- Tool list: 184 tools, every name starting `divi-`. The client shows hyphens (`divi-create-post`) where Divi's documents use a slash (`divi/create-post`).
+- Test A, approvals: **inconclusive**. Approvals were off on the site at first, and the tool descriptions said so. After they were switched on, applying a draft-to-private change in the same session returned "Structured content does not match the tool's output schema". The draft was unchanged. The session still held the tool definitions from before the setting changed, so the test needs a new session.
+- Test B, ACF [X1]: **fail**. ACF's abilities were switched on, but no `acf` action was among the connection's tools.
+- Test C, draft default [R2]: `divi-create-post` defaults to publish for administrators. R2 stays.
+- `tools/check-divi-mcp.mjs`: baseline 5.21.0, site 5.21.0, skills unchanged.
+
+## T37. Capabilities and known problems on Divi 5.21.0 [Run, 2026-12-24]
+
+Same site and versions as T36, on draft pages built through the MCP alone. "Browser" means measured with computed styles at 1280, 768 and 375px. In progress.
+
+| ID | Result | Evidence |
+|---|---|---|
+| D1, D5, D6, D7, D8, D9 | Not run, blocked | The MCP would not enable a loop: `divi_mcp_loop_unsupported_template_context`. See below |
+| D2, D3, D4 | Not run | The site had no date or link field labelled as such, and test content was not created |
+| C1 | Pass | Two `dateTime` conditions joined with `AND`, taken from the MCP's schema. Checked before, during and after the window in the module HTML, and during and after it in a browser |
+| M1 | Still a problem | Radio and tick box inputs are `display: none`. Tab went from the heading to the captcha and then Submit (browser) |
+| M2 | Still a problem | Accordion and toggle titles rendered as `h5` |
+| M3 | Partly fixed | `12,345` now displays with its comma (browser). The title still defaults to `h3`, with `h1` to `h6` the only choices |
+| M4 | Still a problem | The module labelled Post Carousel is `divi/fullwidth-portfolio` |
+| M5 | Handled by the MCP | The Image schema offers a border radius only on the image, and 40px there worked (browser) |
+| M6 | Handled by the MCP | The Button schema marks `button.decoration.spacing` as not writable. Padding on the module worked (browser) |
+| M7 | Fixed | 52px text at `1em`: `overflow-y` was `visible` at all three widths, so no scrollbar |
+| M8 | Still a problem | With `maxWidth` 600px, centred and no width, the accordion was 151px wide closed and 600px with a long item open, at 1280px. It was 151px at 768 and 375px, closed |
+| M9 | Still a problem | The schema has a date and time but no setting for seconds or leading zeros. Days showed as `011` |
+| M10 | Pass | `section` with `aria-labelledby`, and Groups as `ul` and `li`, from the MCP's schema and its `set_html_attribute` action (module HTML and browser) |
+| X4 | Recorded | LiteSpeed's object cache is off, so no refusal could be seen |
+| M11, C2, C3, S1 | Not run | |
+
+**Loops.** `divi-prepare-loop-change` refused a draft on the default template and `divi-loop-settings` reported the same reason for a draft on Divi's Blank Page template. It also reported it for a published page with a working loop, whose template has a header and footer but no body layout. The likely cause is that a Theme Builder template applies to the page, but that is not proven: the one page whose template has no areas gave a different refusal, `divi_mcp_layout_requires_migration`. Divi's installed skills do not mention the error.
