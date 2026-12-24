@@ -504,10 +504,13 @@ Third session, same site (26 November 2026, checked in a browser at 1440, 1280, 
 
 ## T36. First tests through the Divi MCP [Run, 2026-12-24]
 
-A staging site running WordPress 7.2, Divi 5.21.0 and ACF PRO 6.8.13.1, reached from Claude Code 2.1.351 on Windows through the Divi MCP (server version 1.0.0). In progress: test A has to be repeated.
+A staging site running WordPress 7.2, Divi 5.21.0 and ACF PRO 6.8.13.1, reached from Claude Code 2.1.351 on Windows through the Divi MCP (server version 1.0.0).
 
 - Tool list: 184 tools, every name starting `divi-`. The client shows hyphens (`divi-create-post`) where Divi's documents use a slash (`divi/create-post`).
-- Test A, approvals: **inconclusive**. Approvals were off on the site at first, and the tool descriptions said so. After they were switched on, applying a draft-to-private change in the same session returned "Structured content does not match the tool's output schema". The draft was unchanged. The session still held the tool definitions from before the setting changed, so the test needs a new session.
+- Test A, approvals: **pass in the terminal, fail in the Claude desktop app**. The same draft-to-private change was used each time.
+  - Terminal (Claude Code 2.1.351): the user was asked to approve or decline "Change post status" both times. Declining left the draft unchanged and approving made it private.
+  - Claude desktop app, Code tab (its own Claude Code 2.1.352): Divi held the change as pending, but neither a panel nor a form appeared, with tool calls collapsed or expanded. Only the text of the result was shown, on two tries. The draft was unchanged. Changes that need an approval have to be made from a terminal session.
+  - Approvals were off on the site at first. In the session where they were switched on, applying the change returned "Structured content does not match the tool's output schema" and saved nothing. A new session cleared the error.
 - Test B, ACF [X1]: **fail**. ACF's abilities were switched on, but no `acf` action was among the connection's tools.
 - Test C, draft default [R2]: `divi-create-post` defaults to publish for administrators. R2 stays.
 - `tools/check-divi-mcp.mjs`: baseline 5.21.0, site 5.21.0, skills unchanged.
@@ -534,4 +537,6 @@ Same site and versions as T36, on draft pages built through the MCP alone. "Brow
 | X4 | Recorded | LiteSpeed's object cache is off, so no refusal could be seen |
 | M11, C2, C3, S1 | Not run | |
 
-**Loops.** `divi-prepare-loop-change` refused a draft on the default template and `divi-loop-settings` reported the same reason for a draft on Divi's Blank Page template. It also reported it for a published page with a working loop, whose template has a header and footer but no body layout. The likely cause is that a Theme Builder template applies to the page, but that is not proven: the one page whose template has no areas gave a different refusal, `divi_mcp_layout_requires_migration`. Divi's installed skills do not mention the error.
+**Loops.** A new session gave the same refusal for the default-template draft and for two more drafts, whose templates have a header and footer but no body layout. `divi-loop-settings` reports the reason for a single module; its list for a whole page gives no warning. Every page that gave this refusal has a template with a header and footer.
+
+Earlier the same day, `divi-prepare-loop-change` refused a draft on the default template and `divi-loop-settings` reported the same reason for a draft on Divi's Blank Page template. It also reported it for a published page with a working loop, whose template has a header and footer but no body layout. The likely cause is that a Theme Builder template applies to the page, but that is not proven: the one page whose template has no areas gave a different refusal, `divi_mcp_layout_requires_migration`. Divi's installed skills do not mention the error.
