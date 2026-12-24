@@ -2,8 +2,11 @@
 
 ## Unreleased
 
-- `v1.2.0` is the last Novamira release. The repository is being reshaped around Elegant Themes' Divi MCP (docs/00). No skill has changed yet.
-- docs/12: what the Divi MCP covers and what decides whether each item here stays. docs/13: the tests, not yet run.
+- `v1.2.0` is the last Novamira release. The repository is being reshaped around Elegant Themes' Divi MCP (docs/00). The Novamira skills have not changed yet.
+- docs/12: what the Divi MCP covers and what decides whether each item here stays. docs/13: the tests.
+- Drafts of the companion plugin: its manifests, the skills `page-from-content`, `design-showcase` and `divi5-field-notes`, and `templates/CLAUDE.site.md`. They will be revised once the test results are decided on.
+- docs/09: first results through the Divi MCP on Divi 5.21.0 (T36 and T37). Divi's approvals work in Claude Code in the terminal but do not appear in the Claude desktop app. Loops are refused on pages whose Theme Builder layouts contain certain modules.
+- README: what the next release is planned to contain, and what it needs.
 - `LAPTOP-SETUP.md`: temporary instructions for Claude Code to carry out the whole move, from saving local Novamira material to the release, rename and switch-over.
 - `tools/check-divi-mcp.mjs`: compares a site's Divi skills with a saved baseline (Divi 5.21.0) after a Divi update.
 - The November plan for the Divi MCP moved to `docs/archive/`.

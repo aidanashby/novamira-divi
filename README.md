@@ -2,6 +2,17 @@
 
 > **This project is changing.** Elegant Themes now has its own [Divi MCP](https://www.elegantthemes.com/blog/theme-releases/mcp), which does most of what these skills do. Release [v1.2.0](https://github.com/aidanashby/novamira-divi/releases/tag/v1.2.0) is the last one for Novamira. The repository will become a small companion to the Divi MCP. See the [plan](docs/00-status-and-roadmap.md) and the [coverage map](docs/12-divi-mcp-coverage.md). Everything below this section describes v1.2.0.
 
+## Planned for the next release (2.0)
+
+The next release will include the changes now in progress on the `move-to-divi-mcp` branch. They are not finished, and the plan may change as testing ends. In general terms:
+
+- **From Novamira skills to a Claude Code plugin.** The repository becomes `divi-mcp-companion`, which works with the Divi MCP. Novamira will no longer be needed.
+- **Only what the Divi MCP leaves out.** Skills that repeat what Divi's own tools and skills now do will be removed.
+- **Three smaller skills:** building a draft page from supplied content, approving a design before the rest of a site is built, and field notes on Divi problems confirmed by testing.
+- **A site rules template** to copy into a site's project folder, and a script that shows what changed in Divi's skills after an update.
+
+Testing on a development site is mostly done. The results so far are in [docs/09](docs/09-test-results.md) (T36 and T37).
+
 ## What the Divi MCP version (2.0) needs
 
 Each person installs these themselves. None of them is in this repository, and none can be copied from someone else's setup.

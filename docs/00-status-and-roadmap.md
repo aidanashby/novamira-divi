@@ -12,10 +12,10 @@ Elegant Themes released the Divi MCP with Divi 5.21.0. This repo is being reshap
 
 | Phase | Work | Status |
 |---|---|---|
-| 1. Preserve | Final Novamira release tagged. Local files and stored skills copied (docs/13, section 0) | Tag done. Copies to do on the maintainer's computer |
-| 2. Connect and test | docs/13 on a development site | Ready to start |
-| 3. Decide | Mark each row of docs/12 as deleted or kept | Waiting for 2 |
-| 4. Build | `page-from-content`, `design-showcase`, `divi5-field-notes`, site rules template | Waiting for 3 |
+| 1. Preserve | Final Novamira release tagged. Local files and stored skills copied (docs/13, section 0) | Done, except one site's own `site-design` skill, to be exported before Novamira is removed |
+| 2. Connect and test | docs/13 on a development site | Mostly done (docs/09, T36 and T37). Left: the two page cache tests (C2, C3), an ACF text field in a loop, and S1 on a Studio site |
+| 3. Decide | Mark each row of docs/12 as deleted or kept | Next |
+| 4. Build | `page-from-content`, `design-showcase`, `divi5-field-notes`, site rules template | Drafted. To be revised after 3 |
 | 5. Switch over | Rename, release, update linked skills, remove Novamira from sites | Waiting for 4 |
 
 The earlier plan, written before the MCP was released, is in `docs/archive/14-divi-mcp-alongside-novamira.md`. The status sections below describe the Novamira version.
