@@ -521,7 +521,12 @@ Same site and versions as T36, on draft pages built through the MCP alone. "Brow
 
 | ID | Result | Evidence |
 |---|---|---|
-| D1, D5, D6, D7, D8, D9 | Not run, blocked | The MCP would not enable a loop: `divi_mcp_loop_unsupported_template_context`. See below |
+| D1 | Partly | In a loop, post title and featured image bindings (`loop_post_title`, `loop_post_featured_image`) work and each card shows its own. An ACF field, picked from the option list the MCP itself returns (`loop_post_meta_key_manual_custom_field`), was refused with `divi_mcp_invalid_dynamic_content`. Only a URL field in a Heading module was tried; text fields were not |
+| D5 | Still a problem | The loop proposal reports `meta_relation: "OR"` and there is no input to change it. With a second condition that matches nothing, all 53 items still showed (browser) |
+| D6 | Still a problem | One term from each of two taxonomies: 38 items shown, the number matching either term. 20 match both (browser and REST counts) |
+| D7 | Still a problem | The loop tool's `metaValue` is plain text, with no relative date offered. Date Conditions for Divi is not active on the site, so its settings were not tested |
+| D8 | Still a problem | "No Results Found." is a 38px `h2` that ignores the card's colour, followed by a paragraph in black: contrast 1.26 to 1 on navy (browser). The loop tool has no setting for the message |
+| D9 | Mostly fixed | With an image's alt text blanked, the loop used the media item's title as the alt text. The MCP did not report it |
 | D2, D3, D4 | Not run | The site had no date or link field labelled as such, and test content was not created |
 | C1 | Pass | Two `dateTime` conditions joined with `AND`, taken from the MCP's schema. Checked before, during and after the window in the module HTML, and during and after it in a browser |
 | M1 | Still a problem | Radio and tick box inputs are `display: none`. Tab went from the heading to the captcha and then Submit (browser) |
@@ -543,6 +548,10 @@ Same site and versions as T36, on draft pages built through the MCP alone. "Brow
 - The template that applies to the draft has a custom body layout. The default template has one, so it stops loops on any draft without a template of its own.
 - The template's header or footer contains something Divi will not check: a Code, Canvas Portal, Post Content or global module, an assigned preset, or a shortcode. All four header and footer layouts checked contain a Code module. Two drafts whose templates have no body layout were still refused.
 
-So loops can be written only to a draft with no Theme Builder layouts, or with only a simple header and footer. `divi-loop-settings` reports the reason for a single module; its list for a whole page gives no warning. A page whose template has no layouts gave a different refusal, `divi_mcp_layout_requires_migration`. Divi's installed skills do not mention either error.
+Proved by putting the same layout on a page whose template has no layouts: the loops were accepted there and saved without an approval.
+
+So loops can be written only to a draft with no Theme Builder layouts, or with only a simple header and footer. `divi-loop-settings` reports the reason for a single module; its list for a whole page gives no warning. A page whose template has no layouts first gave a different refusal, `divi_mcp_layout_requires_migration`; the loops were accepted after its content was replaced with the new layout. Divi's installed skills do not mention either error.
+
+Two more limits: modules cannot be added inside a loop once it is on ("Structural editing of loop/interaction contexts is deferred"), so build the card first. `divi-restore-page-revision` failed on the one page it was tried on ("The full revision restore could not be verified") and saved nothing. The cause was not found. WordPress's own revision restore worked on the same revision.
 
 **Template changes (M11).** `divi-prepare-template-change` refused everything, including a read-only `inspect`, with `divi_mcp_template_unsupported_context`. `divi-templates` still lists the templates. Cause not found. Ruled out: a leftover `et_tb_templates_backup_` option, a second Theme Builder record, unpublished templates, and repeated template settings.
