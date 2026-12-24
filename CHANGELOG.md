@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `v1.2.0` is the last Novamira release. The repository is being reshaped around Elegant Themes' Divi MCP (docs/00). No skill has changed yet.
+- docs/12: what the Divi MCP covers and what decides whether each item here stays. docs/13: the tests, not yet run.
+- `tools/check-divi-mcp.mjs`: compares a site's Divi skills with a saved baseline (Divi 5.21.0) after a Divi update.
+- The November plan for the Divi MCP moved to `docs/archive/`.
+
 ## 1.2.0 (26 November 2026)
 
 From a real campaign page on a staging site (T34) and a four-page build on Divi 5.19.1 (T35). Tested on Divi 5.16.0 and 5.19.1, Novamira 1.12.12 and 1.12.16, WordPress 7.1.3 and 7.1.5, ACF 6.8.12.

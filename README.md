@@ -1,5 +1,7 @@
 # Divi 5 skills for Novamira
 
+> **This project is changing.** Elegant Themes now has its own [Divi MCP](https://www.elegantthemes.com/blog/theme-releases/mcp), which does most of what these skills do. Release [v1.2.0](https://github.com/aidanashby/novamira-divi/releases/tag/v1.2.0) is the last one for Novamira. The repository will become a small companion to the Divi MCP. See the [plan](docs/00-status-and-roadmap.md) and the [coverage map](docs/12-divi-mcp-coverage.md). Everything below describes v1.2.0.
+
 Let Claude build and edit Divi 5 pages for you on a WordPress development or staging site. You ask in plain English ("make a landing page for our spring appeal", "add an FAQ to the volunteering page", "show our events in a grid"), and Claude builds it as a draft with real Divi modules that you can open and edit in the Visual Builder as usual.
 
 This repository holds eight skills and a short set of site instructions for the free [Novamira](https://novamira.ai/) WordPress plugin, plus a setup routine that installs them on a site. Every rule in the skills was tested on a real Divi 5 site.
