@@ -1,0 +1,8 @@
+{
+  "name": "divi-mcp-companion",
+  "version": "2.0.0",
+  "description": "Adds to Elegant Themes' Divi MCP what it leaves out: building a page from supplied content without inventing facts, approving a design on a showcase draft before the build, and tested Divi 5 field notes.",
+  "author": { "name": "Aidan Ashby" },
+  "license": "MIT",
+  "repository": "https://github.com/aidanashby/novamira-divi"
+}

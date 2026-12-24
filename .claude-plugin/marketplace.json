@@ -1,0 +1,12 @@
+{
+  "name": "divi-mcp-companion",
+  "owner": { "name": "Aidan Ashby" },
+  "description": "Companion skills for Elegant Themes' Divi MCP. Independent project, not made or endorsed by Elegant Themes.",
+  "plugins": [
+    {
+      "name": "divi-mcp-companion",
+      "source": "./",
+      "description": "Page from content, design showcase and Divi 5 field notes, for use with the Divi MCP."
+    }
+  ]
+}
