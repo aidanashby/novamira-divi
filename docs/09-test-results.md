@@ -535,8 +535,14 @@ Same site and versions as T36, on draft pages built through the MCP alone. "Brow
 | M9 | Still a problem | The schema has a date and time but no setting for seconds or leading zeros. Days showed as `011` |
 | M10 | Pass | `section` with `aria-labelledby`, and Groups as `ul` and `li`, from the MCP's schema and its `set_html_attribute` action (module HTML and browser) |
 | X4 | Recorded | LiteSpeed's object cache is off, so no refusal could be seen |
-| M11, C2, C3, S1 | Not run | |
+| M11 | Not possible on this site | Every template change was refused. See below |
+| C2, C3, S1 | Not run | |
 
-**Loops.** A new session gave the same refusal for the default-template draft and for two more drafts, whose templates have a header and footer but no body layout. `divi-loop-settings` reports the reason for a single module; its list for a whole page gives no warning. Every page that gave this refusal has a template with a header and footer.
+**Loops.** `divi-prepare-loop-change` refused every draft tried, with `divi_mcp_loop_unsupported_template_context`. Divi's code (`LoopSettingsReader.php` and `TemplateStateReader.php`, 5.21.0, read in the theme file viewer) gives two causes, and both apply to this site:
 
-Earlier the same day, `divi-prepare-loop-change` refused a draft on the default template and `divi-loop-settings` reported the same reason for a draft on Divi's Blank Page template. It also reported it for a published page with a working loop, whose template has a header and footer but no body layout. The likely cause is that a Theme Builder template applies to the page, but that is not proven: the one page whose template has no areas gave a different refusal, `divi_mcp_layout_requires_migration`. Divi's installed skills do not mention the error.
+- The template that applies to the draft has a custom body layout. The default template has one, so it stops loops on any draft without a template of its own.
+- The template's header or footer contains something Divi will not check: a Code, Canvas Portal, Post Content or global module, an assigned preset, or a shortcode. All four header and footer layouts checked contain a Code module. Two drafts whose templates have no body layout were still refused.
+
+So loops can be written only to a draft with no Theme Builder layouts, or with only a simple header and footer. `divi-loop-settings` reports the reason for a single module; its list for a whole page gives no warning. A page whose template has no layouts gave a different refusal, `divi_mcp_layout_requires_migration`. Divi's installed skills do not mention either error.
+
+**Template changes (M11).** `divi-prepare-template-change` refused everything, including a read-only `inspect`, with `divi_mcp_template_unsupported_context`. `divi-templates` still lists the templates. Cause not found. Ruled out: a leftover `et_tb_templates_backup_` option, a second Theme Builder record, unpublished templates, and repeated template settings.
