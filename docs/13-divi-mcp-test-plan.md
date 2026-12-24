@@ -68,6 +68,22 @@ Then, with the site owner's agreement because these need a published page or a T
 
 For each row in docs/12: delete it if the MCP or Divi now handles it, or keep it as a field note with the test number. Then build the plugin and run three jobs in a new Claude session that has seen none of this: a page from supplied copy, a listing of ACF events, and a template for a post type.
 
-## Starting prompt
+## Prompts
+
+Start Claude Code in the clone on the computer that holds `site-logs/`.
+
+**First, before connecting the MCP** (section 0 except the site backup, which is done at the host):
+
+> Preserve my local Novamira material. Change nothing on any website and delete nothing.
+>
+> 1. Create a folder named `novamira-archive-<today's date>` next to this clone, not inside it. If it exists, stop and tell me.
+> 2. Copy `site-logs/` and `CLAUDE.local.md` into it, if they exist. Compare file counts and SHA-256 hashes with the originals.
+> 3. Run `git status` and `git stash list`. If there are uncommitted changes or stashes, stop and tell me. Otherwise run `git fetch origin` and check out `claude/determined-faraday-wuy453`. If that branch is gone because its pull request was merged, update `main` instead.
+> 4. For each connected Novamira server, tell me the site address and ask me before reading from it. Then use `novamira/execute-php` to read only: every post of type `novamira_skill` in any status (title, slug, status, excerpt, content), and the options `novamira_instructions_content` and `nvp_instructions_content`. Save each skill as its own file, with the User Context beside it, in a subfolder named after the site. Compare md5 hashes with the site.
+> 5. Tell me what was saved for each site, which skills are not in this repo's `skills/` folder, and any site you could not read. Do not print the contents of `CLAUDE.local.md` or any password.
+
+If Novamira is inactive on a site, its skills are normally still in the database, so the site backup holds them. Do not activate it only for the export without the site owner's agreement.
+
+**Then, after connecting the MCP and restarting Claude Code:**
 
 > Read CLAUDE.md, docs/12-divi-mcp-coverage.md and docs/13-divi-mcp-test-plan.md. Confirm which site the Divi MCP is connected to and that it is a development copy. Then run sections 1 and 2 of docs/13, record the results in docs/09, and stop for me before section 3.
